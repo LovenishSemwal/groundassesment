@@ -1,3 +1,83 @@
+// apply plugin: "com.android.application"
+// apply plugin: "org.jetbrains.kotlin.android"
+// apply plugin: "com.facebook.react"
+
+// react {
+//     autolinkLibrariesWithApp()
+// }
+
+// def enableProguardInReleaseBuilds = false
+// def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+
+// android {
+//     ndkVersion rootProject.ext.ndkVersion
+//     buildToolsVersion rootProject.ext.buildToolsVersion
+//     compileSdk rootProject.ext.compileSdkVersion
+
+//     // ✅ Only specify version here, DO NOT add arguments here
+//     externalNativeBuild {
+//         cmake {
+//             version "3.22.1"
+//         }
+//     }
+
+//     namespace "com.groundassesment"
+
+//     defaultConfig {
+//         applicationId "com.groundassesment"
+//         minSdkVersion rootProject.ext.minSdkVersion
+//         targetSdkVersion rootProject.ext.targetSdkVersion
+//         versionCode 1
+//         versionName "1.0"
+
+//         // ✅ Correct place to add flags
+//         externalNativeBuild {
+//             cmake {
+//                 cppFlags "-DANDROID_LD=lld"
+//             }
+//         }
+//     }
+
+//     signingConfigs {
+//         debug {
+//             storeFile file('debug.keystore')
+//             storePassword 'android'
+//             keyAlias 'androiddebugkey'
+//             keyPassword 'android'
+//         }
+//     }
+
+//     buildTypes {
+//         debug {
+//             signingConfig signingConfigs.debug
+//         }
+//         release {
+//             signingConfig signingConfigs.debug
+//             minifyEnabled enableProguardInReleaseBuilds
+//             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+
+//             // ✅ Also apply in release build
+//             externalNativeBuild {
+//                 cmake {
+//                     cppFlags "-DANDROID_LD=lld"
+//                 }
+//             }
+//         }
+//     }
+// }
+
+// dependencies {
+//     implementation("com.facebook.react:react-android")
+
+//     if (hermesEnabled.toBoolean()) {
+//         implementation("com.facebook.react:hermes-android")
+//     } else {
+//         implementation jscFlavor
+//     }
+// }
+
+
+
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
