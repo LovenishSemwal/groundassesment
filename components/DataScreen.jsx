@@ -151,6 +151,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 32,
         textAlign: 'center',
+        color:"black"
     },
     dropdownContainer: {
         marginBottom: 24,
@@ -158,6 +159,7 @@ const styles = StyleSheet.create({
     label: {
         fontSize: 16,
         marginBottom: 8,
+        color:"black"
     },
     dropdownButton: {
         borderWidth: 1,
@@ -168,6 +170,7 @@ const styles = StyleSheet.create({
     },
     buttonText: {
         fontSize: 16,
+        color:"black"
     },
     modalOverlay: {
         flex: 1,
@@ -188,6 +191,7 @@ const styles = StyleSheet.create({
     },
     optionText: {
         fontSize: 16,
+        color:"black"
     },
     nextButton: {
         backgroundColor: '#007AFF',

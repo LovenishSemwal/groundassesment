@@ -78,6 +78,7 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 40,
         textAlign: 'center',
+        color:"black"
     },
     button: {
         backgroundColor: '#007AFF',

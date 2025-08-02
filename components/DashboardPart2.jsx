@@ -11,7 +11,7 @@ import { useNavigation } from "@react-navigation/native";
 const DashboardPart2 = () => {
     const navigation = useNavigation();
 
-    const questionTiles = Array.from({ length: 10 }, (_, i) => ({
+    const questionTiles = Array.from({ length: 11 }, (_, i) => ({
         id: `Q${i + 1}`,
         count: 0, // Placeholder count; replace later with real data
     }));

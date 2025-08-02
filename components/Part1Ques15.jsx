@@ -47,6 +47,7 @@ const Part1Ques15 = () => {
               value={value}
               onChangeText={onChange}
               placeholder="Enter rate"
+              placeholderTextColor="black"
               keyboardType="numeric"
             />
             <Text style={styles.rupee}>₹</Text>
@@ -86,6 +87,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginBottom: 12,
     fontWeight: "bold",
+    color:"black"
   },
   inputContainer: {
     flexDirection: "row",
@@ -100,10 +102,12 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     fontSize: 16,
+    color:"black"
   },
   rupee: {
     fontSize: 18,
     paddingLeft: 8,
+    color:"black"
   },
   error: {
     color: "red",

@@ -161,6 +161,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: 'bold',
     marginBottom: 16,
+    color:"black"
   },
   card: {
     backgroundColor: '#f1f1f1',
@@ -182,6 +183,7 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 8,
     fontWeight: '600',
+    color:"black"
   },
   input: {
     borderWidth: 1,
@@ -189,6 +191,7 @@ const styles = StyleSheet.create({
     padding: 8,
     borderRadius: 6,
     marginTop: 4,
+    color:"black"
   },
   inputArea: {
     height:150,
@@ -198,6 +201,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginTop: 4,
     textAlignVertical: 'top',
+    color:"black"
   },
   addButton: {
     backgroundColor: '#007bff',

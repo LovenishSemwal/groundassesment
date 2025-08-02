@@ -70,6 +70,7 @@ const Part1Ques10 = ({ navigation, route }) => {
         <TextInput
           style={styles.countInput}
           placeholder="Enter a number"
+          placeholderTextColor="black"
           keyboardType="numeric"
           value={treeCountInput}
           onChangeText={setTreeCountInput}
@@ -102,6 +103,7 @@ const Part1Ques10 = ({ navigation, route }) => {
               <TextInput
                 style={styles.input}
                 placeholder={`Tree Name ${index + 1}`}
+                placeholderTextColor="black"
                 value={value}
                 onChangeText={onChange}
               />
@@ -151,6 +153,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     fontWeight: 'bold',
     textAlign: 'center',
+    color:"black"
   },
   countInputRow: {
     marginBottom: 20,
@@ -182,6 +185,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 18,
+    color:"black"
   },
   input: {
     flex: 1,
@@ -191,6 +195,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 16,
+    color:"black"
   },
   photoButton: {
     marginLeft: 10,

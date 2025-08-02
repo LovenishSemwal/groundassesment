@@ -113,6 +113,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '500',
     marginBottom: 20,
+    color:"black"
   },
   optionsContainer: {
     flexDirection: 'row',
@@ -142,6 +143,7 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
     marginBottom: 20,
     minHeight: 100,
+    color:"black"
   },
   nextButton: {
     backgroundColor: '#007bff',

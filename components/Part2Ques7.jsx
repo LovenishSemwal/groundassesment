@@ -163,6 +163,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     minHeight: 100,
     textAlignVertical: 'top',
+    color:"black"
   },
   nextButton: {
     marginTop: 30,

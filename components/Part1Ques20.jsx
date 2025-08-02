@@ -113,6 +113,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: '500',
     marginBottom: 20,
+    color:"black"
   },
   optionsContainer: {
     flexDirection: 'row',

@@ -247,6 +247,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: '#f9f9f9',
     marginTop: 6,
+    color:"black"
   },
   nextButton: {
     backgroundColor: '#007AFF',

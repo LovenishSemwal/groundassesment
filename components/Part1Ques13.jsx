@@ -88,6 +88,7 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 18,
     marginBottom: 10,
+    color:"black"
   },
   input: {
     borderWidth: 1,
@@ -95,6 +96,7 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 8,
     marginBottom: 5,
+    color:"black"
   },
   errorText: {
     color: 'red',

@@ -47,7 +47,7 @@ const LoginScreen = ({ navigation }) => {
               <TextInput
                 style={styles.input}
                 placeholder="Enter phone number"
-                placeholderTextColor="#aaa"
+                placeholderTextColor="black"
                 keyboardType="numeric"
                 maxLength={10}
                 value={value}
@@ -119,6 +119,7 @@ const styles = StyleSheet.create({
     padding: 14,
     fontSize: 16,
     backgroundColor: '#f9f9f9',
+    color:"black"
   },
   button: {
     width: '100%',

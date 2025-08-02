@@ -43,6 +43,7 @@ const Part1Ques9 = () => {
       <TextInput
         style={styles.input}
         placeholder="Number of crop types"
+        placeholderTextColor="black"
         keyboardType="numeric"
         value={numberOfCrops}
         onChangeText={setNumberOfCrops}
@@ -51,6 +52,7 @@ const Part1Ques9 = () => {
       <TextInput
         style={styles.textArea}
         placeholder="Enter crop names"
+        placeholderTextColor="black"
         value={cropNames}
         onChangeText={setCropNames}
         multiline
@@ -87,6 +89,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     textAlign: "center",
     fontWeight: "bold",
+    color:"black"
   },
   input: {
     borderWidth: 1,
@@ -95,6 +98,7 @@ const styles = StyleSheet.create({
     padding: 10,
     marginBottom: 20,
     fontSize: 16,
+    color:"black"
   },
   textArea: {
     borderWidth: 1,
@@ -105,6 +109,7 @@ const styles = StyleSheet.create({
     height: 120,
     textAlignVertical: "top",
     marginBottom: 20,
+    color:"black"
   },
   nextButton: {
     backgroundColor: "#007bff",

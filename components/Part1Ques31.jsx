@@ -100,6 +100,7 @@ const styles = StyleSheet.create({
     padding: 10,
     fontSize: 16,
     backgroundColor: "#f9f9f9",
+    color:"black"
   },
   errorText: {
     color: "red",

@@ -123,7 +123,8 @@ const Part1Ques23 = ({ navigation }) => {
               value={transmissionName}
               onChangeText={setTransmissionName}
               style={styles.input}
-              placeholderTextColor="gray"
+              placeholderTextColor="black"
+              
             />
 
             <View style={styles.coordContainer}>
@@ -165,7 +166,7 @@ export default Part1Ques23;
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
   innerContainer: { padding: 24, flexGrow: 1 },
-  question: { fontSize: 18, fontWeight: '600', marginBottom: 16, textAlign: 'center' },
+  question: { fontSize: 18, fontWeight: '600', marginBottom: 16, textAlign: 'center', color:"black" },
   optionButton: {
     backgroundColor: '#ccc',
     padding: 14,
@@ -181,9 +182,10 @@ const styles = StyleSheet.create({
     padding: 12,
     fontSize: 16,
     marginBottom: 16,
+    color:"black"
   },
   coordContainer: { flexDirection: 'row', alignItems: 'center', marginBottom: 8 },
-  label: { fontWeight: 'bold', marginRight: 8, fontSize: 16 },
+  label: { fontWeight: 'bold', marginRight: 8, fontSize: 16, color:"black" },
   coord: { fontSize: 16, color: '#333' },
   cameraButton: {
     backgroundColor: '#f0ad4e',

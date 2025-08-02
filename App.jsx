@@ -50,6 +50,7 @@ import Part2Ques7 from './components/Part2Ques7';
 import Part2Ques8 from './components/Part2Ques8';
 import Part2Ques9 from './components/Part2Ques9';
 import Part2Ques10 from './components/Part2Ques10';
+import Part2Ques11 from './components/Part2Ques11';
 
 
 
@@ -108,6 +109,7 @@ export default function App() {
         <Stack.Screen name="Part2Ques8" component={Part2Ques8} />
         <Stack.Screen name="Part2Ques9" component={Part2Ques9} />
         <Stack.Screen name="Part2Ques10" component={Part2Ques10} />
+        <Stack.Screen name="Part2Ques11" component={Part2Ques11} />
       </Stack.Navigator>
     </NavigationContainer>
   );

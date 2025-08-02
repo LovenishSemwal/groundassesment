@@ -49,14 +49,14 @@ export default function Part1Ques21({ navigation }) {
           style={[styles.option, ownership === 'No' && styles.selected]}
           onPress={() => setOwnership('No')}
         >
-          <Text>No</Text>
+          <Text style={styles.optionText}>No</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
           style={[styles.option, ownership === 'Yes' && styles.selected]}
           onPress={() => setOwnership('Yes')}
         >
-          <Text>Yes</Text>
+          <Text style={styles.optionText}>Yes</Text>
         </TouchableOpacity>
       </View>
 
@@ -105,14 +105,19 @@ export default function Part1Ques21({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: '#fff' },
-  question: { fontSize: 16, marginBottom: 16 },
-  options: { flexDirection: 'row', marginBottom: 16, gap: 10 },
+  question: { fontSize: 16, marginBottom: 16, color: "black" },
+  options: { flexDirection: 'row', marginBottom: 16, gap: 10, color: "black" },
   option: {
     padding: 10,
     borderWidth: 1,
     borderColor: '#888',
     borderRadius: 8,
     paddingHorizontal: 20,
+    color: "black"
+  },
+  optionText: {
+    color: "black",
+    fontSize: 16,
   },
   selected: { backgroundColor: '#cce5ff', borderColor: '#3399ff' },
   input: {
@@ -121,6 +126,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 8,
     marginBottom: 12,
+    color: "black"
   },
   button: {
     marginTop: 20,
