@@ -1,4 +1,137 @@
-import React, { useState } from "react";
+// import React, { useState } from "react";
+// import {
+//   View,
+//   Text,
+//   TextInput,
+//   StyleSheet,
+//   TouchableOpacity,
+//   ActivityIndicator,
+// } from "react-native";
+// import { useForm, Controller } from "react-hook-form";
+// import { useNavigation } from "@react-navigation/native";
+
+// const Part1Ques15 = () => {
+//   const { control, handleSubmit, formState: { errors } } = useForm();
+//   const navigation = useNavigation();
+//   const [isLoading, setIsLoading] = useState(false);
+
+//   const onSubmit = (data) => {
+//     console.log("Saving Compensation Rate:", data);
+//     setIsLoading(true);
+
+//     // Simulate saving delay
+//     setTimeout(() => {
+//       setIsLoading(false);
+//       navigation.navigate("Part1Ques16");
+//     }, 1500);
+//   };
+
+//   return (
+//     <View style={styles.container}>
+//       <Text style={styles.label}>Compensation Rate (₹)</Text>
+
+//       <Controller
+//         control={control}
+//         name="compensationRate"
+//         rules={{
+//           required: "This field is required",
+//           pattern: {
+//             value: /^[0-9]+$/,
+//             message: "Only numbers are allowed",
+//           },
+//         }}
+//         render={({ field: { onChange, value } }) => (
+//           <View style={styles.inputContainer}>
+//             <TextInput
+//               style={styles.input}
+//               value={value}
+//               onChangeText={onChange}
+//               placeholder="Enter rate"
+//               placeholderTextColor="black"
+//               keyboardType="numeric"
+//             />
+//             <Text style={styles.rupee}>₹</Text>
+//           </View>
+//         )}
+//       />
+
+//       {errors.compensationRate && (
+//         <Text style={styles.error}>{errors.compensationRate.message}</Text>
+//       )}
+
+//       <TouchableOpacity
+//         style={[styles.button, isLoading && styles.buttonDisabled]}
+//         onPress={handleSubmit(onSubmit)}
+//         disabled={isLoading}
+//       >
+//         {isLoading ? (
+//           <ActivityIndicator color="#fff" />
+//         ) : (
+//           <Text style={styles.buttonText}>Next</Text>
+//         )}
+//       </TouchableOpacity>
+//     </View>
+//   );
+// };
+
+// export default Part1Ques15;
+
+// const styles = StyleSheet.create({
+//   container: {
+//     flex: 1,
+//     padding: 20,
+//     backgroundColor: "#fff",
+//     justifyContent: "center",
+//   },
+//   label: {
+//     fontSize: 18,
+//     marginBottom: 12,
+//     fontWeight: "bold",
+//     color:"black"
+//   },
+//   inputContainer: {
+//     flexDirection: "row",
+//     alignItems: "center",
+//     borderWidth: 1,
+//     borderColor: "#ccc",
+//     paddingHorizontal: 10,
+//     borderRadius: 8,
+//     marginBottom: 10,
+//   },
+//   input: {
+//     flex: 1,
+//     height: 40,
+//     fontSize: 16,
+//     color:"black"
+//   },
+//   rupee: {
+//     fontSize: 18,
+//     paddingLeft: 8,
+//     color:"black"
+//   },
+//   error: {
+//     color: "red",
+//     marginBottom: 10,
+//   },
+//   button: {
+//     backgroundColor: "#007bff",
+//     padding: 14,
+//     borderRadius: 8,
+//     alignItems: "center",
+//     marginTop: 20,
+//   },
+//   buttonDisabled: {
+//     backgroundColor: "#7aa8db",
+//   },
+//   buttonText: {
+//     color: "#fff",
+//     fontWeight: "bold",
+//     fontSize: 16,
+//   },
+// });
+
+
+import React, { useState, useEffect } from "react";
 import {
   View,
   Text,
@@ -6,24 +139,92 @@ import {
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
+  Alert,
 } from "react-native";
 import { useForm, Controller } from "react-hook-form";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import axios from "axios";
+
+const API_BASE = "https://apicombo5.pollfirst.in/api/TblPart1Question15";
 
 const Part1Ques15 = () => {
-  const { control, handleSubmit, formState: { errors } } = useForm();
+  const { control, handleSubmit, formState: { errors }, setValue } = useForm();
   const navigation = useNavigation();
-  const [isLoading, setIsLoading] = useState(false);
+  const route = useRoute();
 
-  const onSubmit = (data) => {
-    console.log("Saving Compensation Rate:", data);
-    setIsLoading(true);
+  const [loading, setLoading] = useState(false);
+  const [recordId, setRecordId] = useState(null);
 
-    // Simulate saving delay
-    setTimeout(() => {
-      setIsLoading(false);
-      navigation.navigate("Part1Ques16");
-    }, 1500);
+  const { state, district, village, shapeId, researcherMobile } = route.params || {};
+
+  // Pehle se saved data fetch karna
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        const res = await axios.get(`${API_BASE}/researcher/${researcherMobile}`);
+        if (Array.isArray(res.data) && res.data.length > 0) {
+          const existingRecord = res.data.find(r => r.shape_id === shapeId);
+          if (existingRecord) {
+            setRecordId(existingRecord.id);
+            setValue("compensationRate", existingRecord.answer || "");
+          }
+        }
+      } catch (err) {
+        // console.log("No previous record found for this researcher.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchData();
+  }, [researcherMobile, shapeId, setValue]);
+
+  const onSubmit = async (data) => {
+    if (loading) return;
+    setLoading(true);
+
+    try {
+      let res;
+      if (recordId) {
+        // Update
+        res = await axios.post(`${API_BASE}/update`, {
+          id: recordId,
+          question: "Compensation Rate (₹)",
+          answer: data.compensationRate,
+          state,
+          dist: district,
+          village_name: village,
+          shape_id: shapeId,
+          researcher_mobile: researcherMobile,
+        });
+      } else {
+        // Create new
+        res = await axios.post(API_BASE, {
+          question: "Compensation Rate (₹)",
+          answer: data.compensationRate,
+          state,
+          dist: district,
+          village_name: village,
+          shape_id: shapeId,
+          researcher_mobile: researcherMobile,
+        });
+      }
+
+      Alert.alert("Success", res.data.message || "Saved successfully");
+
+      navigation.navigate("Part1Ques16", {
+        state,
+        district,
+        village,
+        shapeId,
+        researcherMobile,
+      });
+    } catch (error) {
+      // console.error("Submit error:", error.response?.data || error.message);
+      Alert.alert("Error", error.response?.data?.message || "Failed to submit data");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -49,6 +250,7 @@ const Part1Ques15 = () => {
               placeholder="Enter rate"
               placeholderTextColor="black"
               keyboardType="numeric"
+              editable={!loading}
             />
             <Text style={styles.rupee}>₹</Text>
           </View>
@@ -60,14 +262,16 @@ const Part1Ques15 = () => {
       )}
 
       <TouchableOpacity
-        style={[styles.button, isLoading && styles.buttonDisabled]}
+        style={[styles.button, loading && styles.buttonDisabled]}
         onPress={handleSubmit(onSubmit)}
-        disabled={isLoading}
+        disabled={loading}
       >
-        {isLoading ? (
+        {loading ? (
           <ActivityIndicator color="#fff" />
         ) : (
-          <Text style={styles.buttonText}>Next</Text>
+          <Text style={styles.buttonText}>
+            {recordId ? "Update & Next" : "Save & Next"}
+          </Text>
         )}
       </TouchableOpacity>
     </View>
@@ -87,7 +291,7 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginBottom: 12,
     fontWeight: "bold",
-    color:"black"
+    color: "black"
   },
   inputContainer: {
     flexDirection: "row",
@@ -102,12 +306,12 @@ const styles = StyleSheet.create({
     flex: 1,
     height: 40,
     fontSize: 16,
-    color:"black"
+    color: "black"
   },
   rupee: {
     fontSize: 18,
     paddingLeft: 8,
-    color:"black"
+    color: "black"
   },
   error: {
     color: "red",

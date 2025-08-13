@@ -1,29 +1,99 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
   StyleSheet,
   ScrollView,
   TouchableOpacity,
+  ActivityIndicator,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native"; //  Add this
+import { useNavigation } from "@react-navigation/native";
 
-const DashboardPart1 = () => {
-  const navigation = useNavigation(); //  Initialize navigation
+const DashboardPart1 = ({ route }) => {
+  const navigation = useNavigation();
 
-  const questionTiles = Array.from({ length: 31 }, (_, i) => ({
-    id: `Q${i + 1}`,
-    count: 0, // Replace later with actual values if needed
-  }));
+  // Params from previous screen
+  const { state, district, village, shapeId, researcherMobile } = route.params || {};
+
+  // State to hold counts
+  const [questionTiles, setQuestionTiles] = useState(
+    Array.from({ length: 31 }, (_, i) => ({
+      id: `Q${i + 1}`,
+      count: 0,
+    }))
+  );
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    if (!shapeId || !researcherMobile) return;
+
+    const fetchCounts = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(
+          `https://apicombo5.pollfirst.in/api/DataCheck/CheckAll?shapeId=${shapeId}&researcherMobile=${researcherMobile}`
+        );
+        const data = await response.json();
+
+        // Filter for part 1 questions
+        const part1Data = data.filter(item => item.table.startsWith("tbl_part_1_question_"));
+
+        // Map data to update counts
+        const updatedTiles = questionTiles.map(({ id }) => {
+          // question number from id, e.g. "Q1" -> 1
+          const qNum = parseInt(id.replace("Q", ""), 10);
+          const tableName = `tbl_part_1_question_${qNum}`;
+
+          const found = part1Data.find(d => d.table === tableName);
+          return {
+            id,
+            count: found ? found.count : 0,
+          };
+        });
+
+        setQuestionTiles(updatedTiles);
+      } catch (err) {
+        console.error(err);
+        setError("Failed to load counts");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCounts();
+  }, [shapeId, researcherMobile]);
 
   const handleBoxClick = (questionId) => {
     const screenName = `Part1Ques${questionId.replace("Q", "")}`;
-    navigation.navigate(screenName); //  Dynamically navigate to target screen
+    navigation.navigate(screenName, {
+      state,
+      district,
+      village,
+      shapeId,
+      researcherMobile,
+    });
   };
+
+  if (loading) {
+    return (
+      <View style={[styles.container, { justifyContent: "center", flex: 1 }]}>
+        <ActivityIndicator size="large" color="#007AFF" />
+      </View>
+    );
+  }
+
+  if (error) {
+    return (
+      <View style={[styles.container, { justifyContent: "center", flex: 1 }]}>
+        <Text style={{ color: "red" }}>{error}</Text>
+      </View>
+    );
+  }
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      {/* Main heading*/}
       <View style={styles.topHeader}>
         <Text style={styles.headingmain}>Ground Assessment</Text>
         <View style={styles.underline} />
@@ -49,7 +119,6 @@ const DashboardPart1 = () => {
     </ScrollView>
   );
 };
-
 const styles = StyleSheet.create({
   container: {
     padding: 16,
